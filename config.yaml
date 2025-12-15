@@ -1,0 +1,152 @@
+# SEC Filing Research Agent Configuration
+
+# SEC EDGAR API Settings
+sec_edgar:
+  base_url: "https://data.sec.gov"
+  submissions_url: "https://data.sec.gov/submissions"
+  search_url: "https://efts.sec.gov/LATEST/search-index"
+  filings_url: "https://www.sec.gov/Archives/edgar/data"
+  rss_url: "https://www.sec.gov/cgi-bin/browse-edgar"
+  rate_limit: 10  # requests per second
+  user_agent: "SEC Research Agent contact@example.com"  # IMPORTANT: Update with your email
+
+# Forms to Monitor
+forms_to_track:
+  insider_trading:
+    - "4"
+    - "4/A"
+  institutional:
+    - "13F-HR"
+    - "13F-HR/A"
+  activist:
+    - "SC 13D"
+    - "SC 13D/A"
+    - "SC 13G"
+    - "SC 13G/A"
+  ipo:
+    - "S-1"
+    - "S-1/A"
+    - "F-1"
+    - "F-1/A"
+  material_events:
+    - "8-K"
+    - "8-K/A"
+  offerings:
+    - "S-3"
+    - "S-3/A"
+    - "424B1"
+    - "424B2"
+    - "424B3"
+    - "424B4"
+    - "424B5"
+
+# Priority Scoring Thresholds
+scoring:
+  critical_threshold: 150
+  high_threshold: 100
+  medium_threshold: 50
+  low_threshold: 0
+
+# Alert Settings
+alerts:
+  enabled: true
+  output_directory: "./reports/alerts"
+
+# Report Settings
+reports:
+  daily_report_time: "06:00"  # UTC
+  output_directory: "./reports/daily"
+  include_low_priority: true
+
+# Historical Context Settings
+history:
+  insider_lookback_days: 365
+  institution_quarters: 8
+  event_lookback_days: 180
+
+# Database Settings
+database:
+  url: "sqlite+aiosqlite:///./src/sec_agent/data/sec_filings.db"
+
+# Monitoring Settings
+monitoring:
+  rss_poll_interval: 300  # seconds (5 minutes)
+  batch_size: 100
+
+# Notable Institutions to Track (13F)
+tracked_institutions:
+  - name: "Berkshire Hathaway"
+    cik: "0001067983"
+    type: "value"
+  - name: "Renaissance Technologies"
+    cik: "0001037389"
+    type: "quant"
+  - name: "Bridgewater Associates"
+    cik: "0001350694"
+    type: "macro"
+  - name: "Two Sigma Investments"
+    cik: "0001179392"
+    type: "quant"
+  - name: "Citadel Advisors"
+    cik: "0001423053"
+    type: "multi-strategy"
+  - name: "DE Shaw"
+    cik: "0001009207"
+    type: "quant"
+  - name: "Point72 Asset Management"
+    cik: "0001603466"
+    type: "multi-strategy"
+  - name: "Tiger Global Management"
+    cik: "0001167483"
+    type: "tech"
+  - name: "Coatue Management"
+    cik: "0001535392"
+    type: "tech"
+  - name: "Dragoneer Investment Group"
+    cik: "0001546203"
+    type: "growth"
+  - name: "ARK Investment Management"
+    cik: "0001803399"
+    type: "innovation"
+  - name: "Baillie Gifford"
+    cik: "0000913760"
+    type: "growth"
+  - name: "T Rowe Price"
+    cik: "0001003020"
+    type: "growth"
+  - name: "Capital Research Global"
+    cik: "0000044258"
+    type: "diversified"
+  - name: "Fidelity Management"
+    cik: "0000315066"
+    type: "diversified"
+
+# Notable Activist Investors to Track (13D)
+tracked_activists:
+  - name: "Carl Icahn"
+    cik: "0000921669"
+  - name: "Elliott Investment Management"
+    cik: "0001048445"
+  - name: "Third Point LLC"
+    cik: "0001040273"
+  - name: "Starboard Value"
+    cik: "0001517137"
+  - name: "ValueAct Capital"
+    cik: "0001345471"
+  - name: "Pershing Square Capital"
+    cik: "0001336528"
+  - name: "Trian Fund Management"
+    cik: "0001345471"
+  - name: "JANA Partners"
+    cik: "0001414889"
+  - name: "Engaged Capital"
+    cik: "0001633589"
+  - name: "Legion Partners"
+    cik: "0001679082"
+
+# AI Settings (Claude)
+ai:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 1024
+  temperature: 0.3

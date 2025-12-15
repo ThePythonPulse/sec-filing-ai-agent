@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:\\DEV\\UCB-CLASSES\\AI-FOUNDATIONS\\project-5-v3-agentic-stock-researcher\\venv\\Scripts\\python.exe\" -c \"from dotenv import load_dotenv; from pathlib import Path; import os; env = Path(r''C:\\DEV\\UCB-CLASSES\\AI-FOUNDATIONS\\project-5-v3-agentic-stock-researcher\\.env''); load_dotenv(env); key = os.getenv(''ANTHROPIC_API_KEY'', ''''); print(f''Key loaded: {bool(key)}''); print(f''Key prefix: {key[:15]}...'' if key else ''No key'')\")",
+      "Bash(\"C:\\DEV\\UCB-CLASSES\\AI-FOUNDATIONS\\project-5-v3-agentic-stock-researcher\\venv\\Scripts\\python.exe\" -c \"from dotenv import dotenv_values; config = dotenv_values(r''C:\\DEV\\UCB-CLASSES\\AI-FOUNDATIONS\\project-5-v3-agentic-stock-researcher\\.env''); print(f''Config: {config}'')\")",
+      "Bash(\"C:\\DEV\\UCB-CLASSES\\AI-FOUNDATIONS\\project-5-v3-agentic-stock-researcher\\venv\\Scripts\\python.exe\" -m nbconvert:*)",
+      "Bash(git init:*)",
+      "Bash(gh:*)",
+      "Bash(git add:*)",
+      "Bash(dir /s /b NUL)",
+      "Bash(git reset:*)",
+      "Bash(findstr:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

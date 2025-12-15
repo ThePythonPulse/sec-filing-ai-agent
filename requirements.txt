@@ -1,0 +1,10 @@
+# DEPRECATED: This project now uses uv for package management.
+#
+# To install dependencies:
+#   uv sync
+#
+# To run scripts:
+#   uv run python scripts/generate_report.py
+#
+# Dependencies are defined in pyproject.toml
+# Lockfile: uv.lock
